@@ -30,6 +30,34 @@
   .nav .spacer { flex: 1; }
   .nav-item .ic.round { border-radius: 50%; }
   .nav-item.profile .avatar { width: 24px; height: 24px; font-size: 11px; }
+  .canvas-toolbar { display: flex; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .canvas-toolbar input, .canvas-toolbar select { height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); padding: 0 12px; font: inherit; }
+  .canvas-toolbar input { width: 220px; }
+  .canvas-toolbar select { min-width: 140px; }
+  .canvas-toolbar .grow { flex: 1; }
+  .canvas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+  .canvas-card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; text-align: left; padding: 0; color: inherit; display: flex; flex-direction: column; }
+  .canvas-card:hover { border-color: #4a4b50; }
+  .canvas-card .cover { height: 168px; position: relative; background: var(--raised); }
+  .canvas-card .cover.processing { background: linear-gradient(135deg, #8b7cff, #f0a07a 55%, #f5d76e); }
+  .canvas-card .cover.processing .status { top: 50%; left: 50%; transform: translate(-50%, -50%); background: none; font-size: 14px; color: #fff; }
+  .canvas-card .more { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 8px; background: rgba(17,18,20,.85); color: var(--text); opacity: 0; display: grid; place-items: center; }
+  .canvas-card:hover .more { opacity: 1; }
+  .canvas-card .body { padding: 12px; }
+  .canvas-card b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .canvas-card .body span { display: block; margin-top: 4px; font-size: 12px; color: var(--mute); }
+  .canvas-card.new { min-height: 232px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .canvas-card.new .plus { width: 48px; height: 48px; border-radius: 50%; background: var(--text); color: var(--bg); display: grid; place-items: center; font-size: 28px; font-weight: 500; }
+  .create-mask { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 20; }
+  .create-mask.open { display: flex; }
+  .create-modal { width: min(760px, calc(100vw - 48px)); max-height: calc(100vh - 48px); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .create-modal h2 { margin-bottom: 16px; }
+  .create-group { margin-top: 14px; }
+  .create-group h3 { font-size: 13px; color: var(--sub); margin-bottom: 8px; }
+  .create-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .create-options button { border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: left; background: var(--raised); }
+  .create-options b { display: block; font-size: 13px; }
+  .create-options span { display: block; margin-top: 4px; font-size: 12px; color: var(--mute); }
   .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
   .qa { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: transparent; text-align: left; color: var(--sub); }
   .qa:hover { background: var(--panel); color: var(--text); }
@@ -164,7 +192,12 @@
   .s-item span { font-size: 11px; color: var(--mute); }
   .s-item:hover, .s-item.active { background: var(--raised); }
   .chat { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-  .chat-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 28px; border-bottom: 1px solid var(--line); }
+  .chat-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 28px; border-bottom: 1px solid var(--line); }
+  .chat-head b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chat-head-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+  .place-on-canvas { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 600; }
+  .place-on-canvas svg { width: 18px; height: 18px; flex: none; }
+  .place-on-canvas:disabled { opacity: .5; cursor: not-allowed; }
   .chat-body { flex: 1; overflow: auto; padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; max-width: 760px; width: 100%; margin: 0 auto; }
   .chat-body .msg { max-width: 80%; }
   .msg.outputs { display: flex; gap: 8px; background: none; padding: 0; }
@@ -209,12 +242,12 @@
   .task span { font-size: 12px; color: var(--mute); }
 
   /* Product image placeholders: neutral backdrops standing in for real creatives */
-  .p1 { background: linear-gradient(135deg, #c9b8a3, #8c7a66); }
-  .p2 { background: linear-gradient(135deg, #a7b6c2, #5d6d7a); }
-  .p3 { background: linear-gradient(135deg, #b9c4a6, #6c7a5a); }
-  .p4 { background: linear-gradient(135deg, #c4a6b3, #7a5a69); }
-  .p5 { background: linear-gradient(135deg, #a6aec4, #59607a); }
-  .p6 { background: linear-gradient(135deg, #c4bca6, #7a705a); }
+  .p1, .canvas-card .cover.p1 { background: linear-gradient(135deg, #c9b8a3, #8c7a66); }
+  .p2, .canvas-card .cover.p2 { background: linear-gradient(135deg, #a7b6c2, #5d6d7a); }
+  .p3, .canvas-card .cover.p3 { background: linear-gradient(135deg, #b9c4a6, #6c7a5a); }
+  .p4, .canvas-card .cover.p4 { background: linear-gradient(135deg, #c4a6b3, #7a5a69); }
+  .p5, .canvas-card .cover.p5 { background: linear-gradient(135deg, #a6aec4, #59607a); }
+  .p6, .canvas-card .cover.p6 { background: linear-gradient(135deg, #c4bca6, #7a705a); }
 
   /* Proposals */
   .proposal { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: flex; gap: 12px; }
@@ -284,6 +317,7 @@
 <nav class="nav">
   <button class="logo" title="Home" onclick="location.hash='home'">B</button>
   <button class="nav-item" data-page="agent-page"><i class="ic round"></i>Agent</button>
+  <button class="nav-item" data-page="canvas"><i class="ic"></i>Canvas</button>
   <button class="nav-item" data-page="products"><i class="ic"></i>Products</button>
   <button class="nav-item" data-page="creatives"><i class="ic"></i>Creatives</button>
   <button class="nav-item" data-page="insights"><i class="ic"></i>Insights</button>
@@ -357,7 +391,16 @@
       <div class="s-item"><b>Scripts for summer campaign</b><span>Done · 4 scripts</span></div>
     </div>
     <div class="chat">
-      <div class="chat-head"><b>Replace fatigued Linen Shirt ads</b><span class="credits">2,775 credits</span></div>
+      <div class="chat-head">
+        <b>Replace fatigued Linen Shirt ads</b>
+        <div class="chat-head-actions">
+          <span class="credits">2,775 credits</span>
+          <button class="place-on-canvas" type="button" onclick="placeSessionOnCanvas()">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.75 2.25h10.5a1.5 1.5 0 0 1 1.5 1.5v10.5a1.5 1.5 0 0 1-1.5 1.5H3.75a1.5 1.5 0 0 1-1.5-1.5V3.75a1.5 1.5 0 0 1 1.5-1.5v0M2.25 6.75h13.5m-9 9v-9" stroke="currentColor" stroke-width="1.275" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Place on canvas
+          </button>
+        </div>
+      </div>
       <div class="chat-body">
         <div class="ctx"><div class="thumb p1"></div>Linen Shirt · UGC hook · from Insights</div>
         <div class="msg user">This ad is getting worse. Make me some replacements.</div>
@@ -395,7 +438,7 @@
   <!-- Creatives library -->
   <section class="page" id="creatives">
     <div class="topline"><span class="crumb">Creatives</span><span class="credits">2,775 credits</span></div>
-    <div class="row-head"><h1>Creatives</h1><button class="btn-primary" onclick="location.hash='canvas'">+ Create</button></div>
+    <div class="row-head"><h1>Creatives</h1><button class="btn-primary" onclick="openBoard('creatives', 'Linen Shirt · Reels')">+ Create</button></div>
     <div class="tabs">
       <button class="tab active" data-tab="media">Media <em>48</em></button>
       <button class="tab" data-tab="scripts">Scripts <em>12</em></button>
@@ -435,7 +478,7 @@
       <div class="row-head" style="margin-top:22px"><h2 style="font-size:14px">Recent</h2>
         <span class="views" style="margin:0"><button class="view active">All types</button><button class="view">Image</button><button class="view">Video</button><button class="view">Audio</button><button class="btn-text">Batch select</button></span></div>
       <div class="grid g5" style="margin-top:10px">
-        <div class="task mat"><div class="img p2"><span class="type">Image · 9:16</span><span class="src gen">Generated</span><div class="hover-acts"><button>Add to canvas</button><button>↓</button><button>⋯</button></div></div><div class="body"><b>Linen Shirt · Hook</b><span>Linen Shirt · Reels · 2h ago</span></div></div>
+        <div class="task mat"><div class="img p2"><span class="type">Image · 9:16</span><span class="src gen">Generated</span><div class="hover-acts"><button type="button" onclick="openBoard('creatives', 'Linen Shirt · Reels')">Add to canvas</button><button>↓</button><button>⋯</button></div></div><div class="body"><b>Linen Shirt · Hook</b><span>Linen Shirt · Reels · 2h ago</span></div></div>
         <div class="task mat"><div class="img p4"><span class="type">Video · 0:19</span><span class="src">TikTok</span></div><div class="body"><b>Competitor · Try-on</b><span>Collected · 1d ago</span></div></div>
         <div class="task mat"><div class="img p3"><span class="type">Video · 0:05</span><span class="src gen">Generated</span></div><div class="body"><b>Yoga Set · Demo</b><span>Yoga Set · Remake · 1d ago</span></div></div>
         <div class="task mat"><div class="img p6"><span class="type">Image</span><span class="src">Ad Library</span></div><div class="body"><b>Brand B · Before/After</b><span>Collected · 2d ago</span></div></div>
@@ -468,9 +511,60 @@
     </div>
   </section>
 
-  <!-- Canvas (opened from Creatives) -->
+  <!-- Canvas list -->
   <section class="page" id="canvas">
-    <div class="topline"><span class="crumb"><a href="#creatives" class="link">Creatives</a> / Media / Linen Shirt · Reels</span><span class="credits">2,775 credits</span></div>
+    <div class="topline"><span class="crumb">Canvas</span><span class="credits">2,775 credits</span></div>
+    <div class="row-head"><h1>Canvas</h1><button class="btn-primary" onclick="openCreateCanvas()">+ New Canvas</button></div>
+    <div class="canvas-toolbar">
+      <input id="canvas-search" type="search" placeholder="Search" oninput="filterCanvases()" />
+      <select id="canvas-status" onchange="filterCanvases()">
+        <option value="all">All</option>
+        <option value="draft">Draft</option>
+        <option value="processing">Processing</option>
+        <option value="completed">Completed</option>
+      </select>
+      <span class="grow"></span>
+      <select id="canvas-sort" onchange="filterCanvases()">
+        <option value="updated">Updated</option>
+        <option value="name">Canvas Name</option>
+      </select>
+    </div>
+    <div class="canvas-grid" id="canvas-grid">
+      <button class="canvas-card new" type="button" onclick="openCreateCanvas()"><span class="plus">+</span><b>New Canvas</b></button>
+      <button class="canvas-card" type="button" data-name="Linen Shirt Reels" data-status="completed" data-updated="202612241410" onclick="openBoard('canvas', 'Linen Shirt · Reels')"><div class="cover p1"></div><div class="body"><b>Linen Shirt · Reels</b><span>Edited Dec 24, 2026, 2:10 PM</span></div><span class="more">⋯</span></button>
+      <button class="canvas-card" type="button" data-name="Replace fatigued Linen Shirt ads" data-status="completed" data-updated="202612241342" onclick="openBoard('agent', 'Replace fatigued Linen Shirt ads')"><div class="cover p2"></div><div class="body"><b>Replace fatigued Linen Shirt ads</b><span>Edited Dec 24, 2026, 1:42 PM</span></div><span class="more">⋯</span></button>
+      <button class="canvas-card" type="button" data-name="Yoga Set variants" data-status="processing" data-updated="202612241108" onclick="openBoard('canvas', 'Yoga Set · variants')"><div class="cover processing"><span class="status">Processing</span></div><div class="body"><b>Yoga Set · variants</b><span>Edited Dec 24, 2026, 11:08 AM</span></div><span class="more">⋯</span></button>
+      <button class="canvas-card" type="button" data-name="Desk Lamp product kit" data-status="draft" data-updated="202612231820" onclick="openBoard('canvas', 'Desk Lamp · product kit')"><div class="cover p5"></div><div class="body"><b>Desk Lamp · product kit</b><span>Edited Dec 23, 2026, 6:20 PM</span></div><span class="more">⋯</span></button>
+      <button class="canvas-card" type="button" data-name="Tote Bag lifestyle" data-status="completed" data-updated="202612221605" onclick="openBoard('canvas', 'Tote Bag · lifestyle')"><div class="cover p6"></div><div class="body"><b>Tote Bag · lifestyle</b><span>Edited Dec 22, 2026, 4:05 PM</span></div><span class="more">⋯</span></button>
+    </div>
+  </section>
+
+  <div class="create-mask" id="create-mask" onclick="if(event.target===this)closeCreateCanvas()">
+    <div class="create-modal">
+      <div class="row-head"><h2>Create New Canvas</h2><button class="btn-text" onclick="closeCreateCanvas()">Close</button></div>
+      <div class="create-group"><h3>Image</h3><div class="create-options">
+        <button type="button" onclick="openBoard('canvas', 'Untitled canvas')"><b>Text to Image</b><span>Generate Image from Text.</span></button>
+        <button type="button" onclick="openBoard('canvas', 'Untitled canvas')"><b>Image to Image</b><span>Generate Image from Image.</span></button>
+        <button type="button" onclick="openBoard('canvas', 'Untitled canvas')"><b>Image Editing</b><span>Edit and enhance images.</span></button>
+      </div></div>
+      <div class="create-group"><h3>Video</h3><div class="create-options">
+        <button type="button" onclick="openBoard('canvas', 'Untitled canvas')"><b>Text to Video</b><span>Generate Video from Text.</span></button>
+        <button type="button" onclick="openBoard('canvas', 'Untitled canvas')"><b>Image to Video</b><span>Generate Video from Image.</span></button>
+        <button type="button" onclick="openBoard('canvas', 'Untitled canvas')"><b>Talking Video</b><span>Turn any text into a realistic talking-head video in minutes</span></button>
+        <button type="button" onclick="openBoard('canvas', 'Untitled canvas')"><b>Video Clone</b><span>Clone and transform videos.</span></button>
+        <button type="button" onclick="openBoard('canvas', 'Untitled canvas')"><b>Ad Video</b><span>Generate an ad video in a similar style based on the provided product and reference video.</span></button>
+        <button type="button" onclick="openBoard('canvas', 'Untitled canvas')"><b>Product to Video</b><span>Create a native product video from a product URL or your product library.</span></button>
+        <button type="button" onclick="openBoard('canvas', 'Untitled canvas')"><b>Video Breakdown</b><span>Break down videos.</span></button>
+      </div></div>
+      <div class="create-group"><h3>Voice</h3><div class="create-options">
+        <button type="button" onclick="openBoard('canvas', 'Untitled canvas')"><b>Text to Speech</b><span>Generate Speech from Text.</span></button>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Canvas board -->
+  <section class="page" id="board">
+    <div class="topline"><span class="crumb" id="canvas-crumb"><a href="#canvas" class="link">Canvas</a> / Linen Shirt · Reels</span><span class="credits">2,775 credits</span></div>
     <div class="canvas-wrap">
       <svg class="edges"><path d="M260 210 C 320 210, 320 210, 380 210" stroke="#4a4b50" fill="none"/><path d="M600 210 C 650 210, 690 150, 740 150" stroke="#4a4b50" fill="none"/><path d="M600 210 C 650 210, 690 330, 740 330" stroke="#4a4b50" fill="none"/></svg>
       <div class="group" style="left:30px;top:40px;width:920px;height:440px"><span class="group-label">Linen Shirt</span></div>
@@ -589,10 +683,53 @@
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + t.dataset.tab));
   }));
+  let boardFrom = 'canvas';
+  let boardTitle = 'Linen Shirt · Reels';
+  function setCanvasCrumb() {
+    const crumb = document.getElementById('canvas-crumb');
+    if (!crumb) return;
+    if (boardFrom === 'agent') crumb.innerHTML = '<a href="#agent-page" class="link">Agent</a> / ' + boardTitle;
+    else if (boardFrom === 'creatives') crumb.innerHTML = '<a href="#creatives" class="link">Creatives</a> / Media / ' + boardTitle;
+    else crumb.innerHTML = '<a href="#canvas" class="link">Canvas</a> / ' + boardTitle;
+  }
+  function placeSessionOnCanvas() {
+    openBoard('agent', 'Replace fatigued Linen Shirt ads');
+  }
+  function openBoard(from, title) {
+    boardFrom = from || 'canvas';
+    boardTitle = title || 'Untitled canvas';
+    closeCreateCanvas();
+    setCanvasCrumb();
+    location.hash = 'board';
+  }
+  function openCreateCanvas() {
+    document.getElementById('create-mask').classList.add('open');
+  }
+  function closeCreateCanvas() {
+    document.getElementById('create-mask')?.classList.remove('open');
+  }
+  function filterCanvases() {
+    const q = (document.getElementById('canvas-search')?.value || '').trim().toLowerCase();
+    const status = document.getElementById('canvas-status')?.value || 'all';
+    const sort = document.getElementById('canvas-sort')?.value || 'updated';
+    const grid = document.getElementById('canvas-grid');
+    if (!grid) return;
+    const cards = [...grid.querySelectorAll('.canvas-card:not(.new)')];
+    cards.sort((a, b) => sort === 'name'
+      ? a.dataset.name.localeCompare(b.dataset.name)
+      : Number(b.dataset.updated) - Number(a.dataset.updated));
+    cards.forEach(card => {
+      const matchQ = !q || card.dataset.name.toLowerCase().includes(q);
+      const matchS = status === 'all' || card.dataset.status === status;
+      card.style.display = matchQ && matchS ? '' : 'none';
+      grid.appendChild(card);
+    });
+  }
   function show(hash) {
     const [page, tab] = hash.split('/');
     if (tab) document.querySelector(`.tab[data-tab="${tab}"]`)?.click();
-    const navPage = { canvas: 'creatives', home: 'agent-page' }[page] || page;
+    if (page === 'board') setCanvasCrumb();
+    const navPage = { board: 'canvas', home: 'agent-page' }[page] || page;
     document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === navPage));
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === page));
   }
@@ -601,6 +738,7 @@
   }));
   window.addEventListener('hashchange', () => show(location.hash.slice(1) || 'home'));
   show(location.hash.slice(1) || 'home');
+  filterCanvases();
 </script>
 </body>
 </html>
