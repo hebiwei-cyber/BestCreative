@@ -101,7 +101,8 @@
   .intent { font-size: 12px; color: var(--sub); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; }
   .intent:hover { color: var(--text); background: var(--raised); }
   #home.active { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 0; }
-  .home-top { display: flex; justify-content: flex-end; }
+  .home-top, .page-top { display: flex; justify-content: flex-end; }
+  .page-top { margin-bottom: 16px; }
   .home-wrap { flex: 1; width: 100%; max-width: 900px; margin: 0 auto; padding-top: 6vh; }
   .hello { text-align: center; font-size: 26px; font-weight: 600; margin-bottom: 28px; }
   .tpl-strip { position: relative; }
@@ -222,7 +223,8 @@
   h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
   h2 { font-size: 20px; font-weight: 650; margin-bottom: 12px; }
   .section { margin-top: 32px; }
-  .row-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .row-head { display: flex; justify-content: space-between; align-items: center; }
+  .head-actions { display: flex; align-items: center; gap: 10px; }
   .link { color: var(--sub); font-size: 12px; }
   .note { color: var(--mute); font-size: 12px; }
 
@@ -492,8 +494,8 @@
 
   <!-- Products -->
   <section class="page" id="products">
-    <div class="topline"><span class="crumb">Products</span><button class="btn-primary">Add product</button></div>
-    <h1>Products</h1>
+    <div class="page-top"><span class="credits">2,775 credits</span></div>
+    <div class="row-head"><h1>Products</h1><button class="btn-primary">Add product</button></div>
     <div class="section grid g4">
       <div class="task"><div class="img p1" style="height:180px"></div><div class="body"><b>Linen Shirt</b><span>12 creatives · 3 running</span><div style="margin-top:10px"><button class="btn-secondary">Create ad kit</button></div></div></div>
       <div class="task"><div class="img p3" style="height:180px"></div><div class="body"><b>Yoga Set</b><span>8 creatives · 2 running</span><div style="margin-top:10px"><button class="btn-secondary">Create ad kit</button></div></div></div>
@@ -504,7 +506,7 @@
 
   <!-- Creatives library -->
   <section class="page" id="creatives">
-    <div class="topline"><span class="crumb">Creatives</span><span class="credits">2,775 credits</span></div>
+    <div class="page-top"><span class="credits">2,775 credits</span></div>
     <div class="row-head"><h1>Creatives</h1><button class="btn-primary" onclick="openBoard('creatives', 'Linen Shirt · Reels')">+ Create</button></div>
     <div class="tabs">
       <button class="tab active" data-tab="media">Media <em>48</em></button>
@@ -580,7 +582,7 @@
 
   <!-- Canvas list -->
   <section class="page" id="canvas">
-    <div class="topline"><span class="crumb">Canvas</span><span class="credits">2,775 credits</span></div>
+    <div class="page-top"><span class="credits">2,775 credits</span></div>
     <div class="row-head"><h1>Canvas</h1><button class="btn-primary" onclick="openCreateCanvas()">+ New Canvas</button></div>
     <div class="canvas-toolbar">
       <input id="canvas-search" type="search" placeholder="Search" oninput="filterCanvases()" />
@@ -646,8 +648,8 @@
 
   <!-- Insights: unified ad card -->
   <section class="page" id="insights">
-    <div class="topline"><span class="crumb">Insights</span><span class="credits">Meta · Last 7 days</span></div>
-    <h1>Insights <span class="note" style="font-size:13px;font-weight:400">Your ad accounts only</span></h1>
+    <div class="page-top"><span class="credits">2,775 credits</span></div>
+    <div class="row-head"><h1>Insights <span class="note" style="font-size:13px;font-weight:400">Your ad accounts only</span></h1><span class="credits">Meta · Last 7 days</span></div>
     <div class="views">
       <button class="view active">Scale</button>
       <button class="view">Replace</button>
@@ -685,8 +687,8 @@
 
   <!-- Ads: market ad library -->
   <section class="page" id="ads">
-    <div class="topline"><span class="crumb">Ad Library</span><span class="credits">Meta + TikTok · 2.4M ads</span></div>
-    <h1>Ad Library</h1>
+    <div class="page-top"><span class="credits">2,775 credits</span></div>
+    <div class="row-head"><h1>Ad Library</h1><span class="credits">Meta + TikTok · 2.4M ads</span></div>
     <div class="searchbar">Search by product, brand or hook — e.g. "linen shirt UGC"</div>
     <div class="views">
       <button class="view active">All</button>
@@ -717,7 +719,7 @@
 
   <!-- Notifications -->
   <section class="page" id="notifications">
-    <div class="topline"><span class="crumb">Notifications</span></div>
+    <div class="page-top"><span class="credits">2,775 credits</span></div>
     <h1>Notifications</h1>
     <div class="list">
       <div class="notice unread"><i class="mark"></i><div><b>Yoga Set · variants is ready</b><span>Canvas finished processing · 12 min ago</span></div></div>
@@ -729,7 +731,7 @@
 
   <!-- Profile / Settings -->
   <section class="page" id="profile">
-    <div class="topline"><span class="crumb">Hebiwei</span><button class="btn-text" type="button">Log Out</button></div>
+    <div class="page-top"><span class="credits">2,775 credits</span></div>
     <h1>Settings</h1>
     <div class="set-tabs">
       <button class="set-tab active" type="button" data-tab="profile">Profile</button>
@@ -755,6 +757,7 @@
           <label>Password</label>
           <p class="hint">You can always log in with your password.</p>
           <div class="set-actions"><button class="btn-secondary" type="button" onclick="openSetMask('reset-mask')">Reset Password</button></div>
+          <div class="set-actions"><button class="btn-secondary" type="button">Log Out</button></div>
         </div>
       </div>
     </div>
