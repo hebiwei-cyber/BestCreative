@@ -30,6 +30,17 @@
   .nav .spacer { flex: 1; }
   .nav-item .ic.round { border-radius: 50%; }
   .nav-item.profile .avatar { width: 24px; height: 24px; font-size: 11px; }
+  .nav-item .ic-wrap { position: relative; display: grid; place-items: center; }
+  .nav-item .dot { position: absolute; top: -3px; right: -5px; width: 7px; height: 7px; border-radius: 50%; background: var(--bad); }
+  .nav-item.user { font-size: 10px; line-height: 1.2; }
+  .nav-item.user span.label { max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-top: 1px solid var(--line); }
+  .notice:first-child { border-top: 0; }
+  .notice.unread b { color: var(--text); }
+  .notice .mark { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); margin-top: 6px; flex: none; }
+  .notice.read .mark { background: transparent; }
+  .notice b { display: block; font-size: 13px; }
+  .notice span { font-size: 12px; color: var(--mute); }
   .canvas-toolbar { display: flex; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
   .canvas-toolbar input, .canvas-toolbar select { height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); padding: 0 12px; font: inherit; }
   .canvas-toolbar input { width: 220px; }
@@ -310,6 +321,62 @@
   .agent-toggle { position: fixed; right: 16px; bottom: 16px; }
 
   .draft-flag { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); font-size: 11px; color: var(--mute); background: var(--panel); border: 1px solid var(--line); padding: 2px 10px; border-radius: 99px; }
+
+  .set-tabs { display: flex; align-items: center; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+  .set-tab { padding: 10px 14px; color: var(--mute); font-size: 13px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .set-tab.active { color: var(--text); border-bottom-color: var(--text); }
+  .set-panel { display: none; }
+  .set-panel.active { display: block; }
+  .set-card { margin-top: 20px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); max-width: 860px; }
+  .set-card.wide { max-width: 980px; }
+  .profile-hero { display: flex; align-items: center; gap: 16px; }
+  .profile-hero .avatar { width: 64px; height: 64px; font-size: 22px; }
+  .profile-hero b { display: block; font-size: 16px; }
+  .profile-hero span { color: var(--mute); font-size: 13px; }
+  .field { margin-top: 18px; max-width: 420px; }
+  .field label, .pref-label { display: block; font-size: 12px; color: var(--mute); margin-bottom: 6px; }
+  .field input { width: 100%; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--text); padding: 0 12px; font: inherit; }
+  .field .hint, .set-note { margin-top: 6px; font-size: 12px; color: var(--mute); }
+  .set-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .credit-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .credit-head b { font-size: 18px; }
+  .credit-pools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .credit-pool { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); }
+  .credit-pool h3 { font-size: 13px; margin-bottom: 8px; }
+  .credit-pool .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .credit-pool small { color: var(--mute); font-size: 12px; }
+  .credit-bar { margin-top: 10px; height: 6px; border-radius: 99px; background: #2c2d31; overflow: hidden; }
+  .credit-bar i { display: block; height: 100%; background: var(--text); }
+  .set-table-wrap { overflow-x: auto; }
+  .set-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; }
+  .set-table th, .set-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .set-table th { color: var(--mute); font-weight: 500; font-size: 12px; }
+  .int-group { margin-top: 22px; }
+  .int-group h3 { font-size: 12px; letter-spacing: .06em; color: var(--mute); margin-bottom: 10px; }
+  .int-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 860px; }
+  .int-card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .int-card b { display: block; font-size: 15px; }
+  .int-card .cat { display: block; margin-top: 4px; font-size: 12px; color: var(--mute); }
+  .int-card p { margin-top: 10px; font-size: 13px; color: var(--sub); min-height: 40px; }
+  .pref-block { margin-top: 18px; }
+  .pref-block h3 { font-size: 15px; margin-bottom: 12px; }
+  .pref-row { margin-top: 14px; }
+  .pref-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pref-option { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--sub); font-size: 12px; }
+  .pref-option.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .shortcut-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .shortcut-row kbd { font: inherit; color: var(--sub); background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+  .plan-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  .plan-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .plan-card.current { border-color: var(--text); }
+  .plan-card b { display: block; }
+  .plan-card span { display: block; margin-top: 6px; color: var(--mute); font-size: 12px; }
+  .set-mask { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 30; }
+  .set-mask.open { display: flex; }
+  .set-modal { width: min(520px, calc(100vw - 48px)); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .set-modal h2 { margin-bottom: 14px; }
+  .set-modal .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  .pack { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
 </style>
 </head>
 <body>
@@ -323,8 +390,8 @@
   <button class="nav-item" data-page="insights"><i class="ic"></i>Insights</button>
   <button class="nav-item" data-page="ads"><i class="ic"></i>Ads</button>
   <div class="spacer"></div>
-  <button class="nav-item" data-page="settings"><i class="ic round"></i>Settings</button>
-  <button class="nav-item profile" data-page="profile"><span class="avatar">H</span>Profile</button>
+  <button class="nav-item" data-page="notifications"><span class="ic-wrap"><i class="ic round"></i><i class="dot"></i></span>Notifications</button>
+  <button class="nav-item profile user" data-page="profile"><span class="avatar">H</span><span class="label">Hebiwei</span></button>
 </nav>
 
 <main class="main">
@@ -648,31 +715,258 @@
     </div>
   </section>
 
-  <!-- Settings -->
-  <section class="page" id="settings">
-    <div class="topline"><span class="crumb">Settings</span></div>
-    <h1>Settings</h1>
+  <!-- Notifications -->
+  <section class="page" id="notifications">
+    <div class="topline"><span class="crumb">Notifications</span></div>
+    <h1>Notifications</h1>
     <div class="list">
-      <div class="li"><div><b>Ad accounts</b><span>Meta connected · TikTok not connected</span></div><button class="btn-secondary">Manage</button></div>
-      <div class="li"><div><b>Brand kit</b><span>Logo, colors, fonts, tone</span></div><button class="btn-secondary">Edit</button></div>
-      <div class="li"><div><b>Generation defaults</b><span>Auto model · 9:16 · English</span></div><button class="btn-secondary">Edit</button></div>
-      <div class="li"><div><b>Team</b><span>3 members</span></div><button class="btn-secondary">Invite</button></div>
-      <div class="li"><div><b>Plan & credits</b><span>Pro · 2,775 credits left</span></div><button class="btn-secondary">Upgrade</button></div>
+      <div class="notice unread"><i class="mark"></i><div><b>Yoga Set · variants is ready</b><span>Canvas finished processing · 12 min ago</span></div></div>
+      <div class="notice unread"><i class="mark"></i><div><b>Replace fatigued Linen Shirt ads</b><span>Agent finished 3 videos · 2h ago</span></div></div>
+      <div class="notice unread"><i class="mark"></i><div><b>TikTok Ads is still disconnected</b><span>Connect the account to see Insights · Today</span></div></div>
+      <div class="notice read"><i class="mark"></i><div><b>Credits renewed</b><span>Pro plan · 2,775 credits left · Yesterday</span></div></div>
     </div>
   </section>
 
-  <!-- Profile -->
+  <!-- Profile / Settings -->
   <section class="page" id="profile">
-    <div class="topline"><span class="crumb">Profile</span></div>
-    <h1>Hebiwei</h1>
-    <div class="list">
-      <div class="li"><div><b>Account</b><span>hebiwei@bestfulfill.com</span></div><button class="btn-secondary">Edit</button></div>
-      <div class="li"><div><b>Credit usage</b><span>1,225 used this month</span></div><button class="btn-secondary">View</button></div>
-      <div class="li"><div><b>Billing</b><span>Next invoice Jan 1, 2027</span></div><button class="btn-secondary">Open</button></div>
-      <div class="li"><div><b>Help & feedback</b><span>Docs, contact support</span></div><button class="btn-secondary">Open</button></div>
-      <div class="li"><div><b>Log out</b><span></span></div><button class="btn-text">Log out</button></div>
+    <div class="topline"><span class="crumb">Hebiwei</span><button class="btn-text" type="button">Log Out</button></div>
+    <h1>Settings</h1>
+    <div class="set-tabs">
+      <button class="set-tab active" type="button" data-tab="profile">Profile</button>
+      <button class="set-tab" type="button" data-tab="credit">Plan & Credits</button>
+      <button class="set-tab" type="button" data-tab="integration">Integration</button>
+      <button class="set-tab" type="button" data-tab="preference">Preference</button>
+    </div>
+
+    <div class="set-panel active" id="set-profile">
+      <div class="set-card">
+        <div class="profile-hero">
+          <button class="avatar" type="button" title="Profile avatar">H</button>
+          <div>
+            <b>Hebiwei</b>
+            <span>hebiwei@bestfulfill.com</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="profile-name">Name</label>
+          <input id="profile-name" value="Hebiwei" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <p class="hint">You can always log in with your password.</p>
+          <div class="set-actions"><button class="btn-secondary" type="button" onclick="openSetMask('reset-mask')">Reset Password</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="set-panel" id="set-credit">
+      <div id="credit-overview">
+        <div class="set-card wide">
+          <div class="credit-head">
+            <div>
+              <b>Pro</b>
+              <div class="set-note">$49 / month · Renews Jan 1, 2027</div>
+            </div>
+            <div class="set-actions" style="margin:0">
+              <button class="btn-secondary" type="button" onclick="showPlans('renew')">Renew</button>
+              <button class="btn-primary" type="button" onclick="showPlans('upgrade')">✦ Upgrade</button>
+            </div>
+          </div>
+          <div class="credit-pools">
+            <div class="credit-pool">
+              <h3>Credit balance</h3>
+              <div class="row"><span><b>2,775</b> credits left</span><small>Used 1,225 / 4,000 this cycle</small></div>
+              <div class="credit-bar"><i style="width:31%"></i></div>
+            </div>
+            <div class="credit-pool">
+              <div class="row"><h3>Add-on pool</h3><button class="btn-secondary" type="button" onclick="openSetMask('buy-mask')">Buy Credits</button></div>
+              <div class="row"><span><b>400</b> credits left</span><small>Does not expire with the plan cycle</small></div>
+              <div class="credit-bar"><i style="width:40%"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="set-card wide">
+          <div class="views" style="margin:0">
+            <button class="view active" type="button" data-history="usage" onclick="showHistory('usage')">Usage history</button>
+            <button class="view" type="button" data-history="billing" onclick="showHistory('billing')">Billing history</button>
+          </div>
+          <table class="set-table" id="usage-table">
+            <thead><tr><th>Name</th><th>Type</th><th>Task</th><th>Credit</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr><td>Credits deducted</td><td>Spent</td><td>Image_to_Image-20261223161649</td><td>-4</td><td>Dec 23, 2026 04:16PM</td></tr>
+              <tr><td>Credits deducted</td><td>Spent</td><td>Product_to_Video-20261222113831</td><td>-150</td><td>Dec 22, 2026 11:38AM</td></tr>
+              <tr><td>Credits granted</td><td>Earned</td><td>Pro monthly credits</td><td>+4,000</td><td>Dec 1, 2026 12:00AM</td></tr>
+              <tr><td>Credits refunded</td><td>Earned</td><td>Video_Edit-20261221101613</td><td>+36</td><td>Dec 21, 2026 10:16AM</td></tr>
+            </tbody>
+          </table>
+          <div class="set-table-wrap"><table class="set-table" id="billing-table" hidden>
+            <thead><tr><th>Order No.</th><th>Type</th><th>Plan</th><th>Quantity</th><th>Credits</th><th>Amount</th><th>Payment Method</th><th>Status</th><th>Created At</th></tr></thead>
+            <tbody>
+              <tr><td>BC-20261201-10021</td><td>Renewal</td><td>Pro</td><td>1</td><td>4,000</td><td>$49.00</td><td>Credit card</td><td>Success</td><td>Dec 1, 2026</td></tr>
+              <tr><td>BC-20261118-10008</td><td>Add-on</td><td>Credit add-on</td><td>1</td><td>1,000</td><td>$19.00</td><td>Stripe</td><td>Success</td><td>Nov 18, 2026</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+      <div id="plans-view" hidden>
+        <div class="row-head" style="margin-top:20px">
+          <button class="btn-text" type="button" onclick="hidePlans()">Back to Plan and Credits</button>
+        </div>
+        <div class="views">
+          <button class="view active" type="button">Monthly</button>
+          <button class="view" type="button">Yearly · save ~30%</button>
+        </div>
+        <div class="plan-grid">
+          <div class="plan-card"><b>Trial</b><span>$0 / month</span><div class="set-actions"><button class="btn-secondary" type="button">Unavailable</button></div></div>
+          <div class="plan-card"><b>Starter</b><span>$19 / month</span><div class="set-actions"><button class="btn-secondary" type="button">Upgrade · Starter</button></div></div>
+          <div class="plan-card current"><b>Pro</b><span>$49 / month · Current plan</span><div class="set-actions"><button class="btn-secondary" type="button">Confirm renew · Pro</button></div></div>
+          <div class="plan-card"><b>Enterprise</b><span>Best value</span><div class="set-actions"><button class="btn-primary" type="button">Upgrade · Enterprise</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="set-panel" id="set-integration">
+      <div id="integration-overview">
+        <div class="int-group">
+          <h3>ADVERTISING</h3>
+          <div class="int-grid">
+            <div class="int-card">
+              <b>Meta Ads</b><span class="cat">Advertising</span>
+              <p>Connect Meta Business assets for campaign memory and creative performance context.</p>
+              <div class="set-actions">
+                <button class="btn-secondary" type="button" onclick="showAccountManage()">Account Management</button>
+                <button class="btn-text" type="button">Disconnect</button>
+              </div>
+            </div>
+            <div class="int-card">
+              <b>Tiktok</b><span class="cat">Advertising</span>
+              <p>Connect Tiktok Business assets for campaign memory and creative performance context.</p>
+              <div class="set-actions"><button class="btn-primary" type="button">Connect</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="int-group">
+          <h3>E-COMMERCE</h3>
+          <div class="int-grid">
+            <div class="int-card">
+              <b>Shopify</b><span class="cat">E-commerce</span>
+              <p>Connect Shopify to generate product briefs.</p>
+              <div class="set-actions"><button class="btn-primary" type="button" onclick="openSetMask('shopify-mask')">Connect</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="account-view" hidden>
+        <div class="row-head" style="margin-top:20px">
+          <button class="btn-text" type="button" onclick="hideAccountManage()">Back to integration</button>
+        </div>
+        <h2 style="margin-top:12px">Account Management</h2>
+        <table class="set-table">
+          <thead><tr><th>Name</th><th>Account ID</th><th>Status</th><th>Currency</th><th>Last Synced</th><th>Enable sync</th></tr></thead>
+          <tbody>
+            <tr><td>Bestfulfill US</td><td>act_102938</td><td>Active</td><td>USD</td><td>Dec 24, 2026</td><td><button class="btn-secondary" type="button">Enable sync</button></td></tr>
+            <tr><td>Bestfulfill EU</td><td>act_102939</td><td>Active</td><td>EUR</td><td>Dec 23, 2026</td><td><button class="btn-text" type="button">Disable sync</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="set-panel" id="set-preference">
+      <div class="views">
+        <button class="view active" type="button" data-pref="generation" onclick="showPref('generation')">Generation defaults</button>
+        <button class="view" type="button" data-pref="shortcuts" onclick="showPref('shortcuts')">Canvas shortcuts</button>
+      </div>
+      <div id="pref-generation">
+        <div class="set-card">
+          <div class="pref-block">
+            <h3>Image defaults</h3>
+            <div class="pref-row"><span class="pref-label">Model</span><div class="pref-options">
+              <button class="pref-option active" type="button">Nano Banana Pro</button><button class="pref-option" type="button">Nano Banana 2</button><button class="pref-option" type="button">Nano Banana 2.1</button><button class="pref-option" type="button">Seedream 5.0</button><button class="pref-option" type="button">GPT Image 2</button><button class="pref-option" type="button">GPT Image 2.5</button><button class="pref-option" type="button">BC Image 2.1</button>
+            </div></div>
+            <div class="pref-row"><span class="pref-label">Ratio</span><div class="pref-options">
+              <button class="pref-option" type="button">1:1</button><button class="pref-option" type="button">2:3</button><button class="pref-option" type="button">3:2</button><button class="pref-option" type="button">3:4</button><button class="pref-option" type="button">4:3</button><button class="pref-option" type="button">4:5</button><button class="pref-option active" type="button">9:16</button><button class="pref-option" type="button">16:9</button>
+            </div></div>
+            <div class="pref-row"><span class="pref-label">Output Resolution</span><div class="pref-options">
+              <button class="pref-option active" type="button">1K</button><button class="pref-option" type="button">2K</button><button class="pref-option" type="button">4K</button>
+            </div></div>
+          </div>
+          <div class="pref-block">
+            <h3>Video defaults</h3>
+            <div class="pref-row"><span class="pref-label">Model</span><div class="pref-options">
+              <button class="pref-option active" type="button">seedance 2.5</button><button class="pref-option" type="button">seedance 2.0 fast</button><button class="pref-option" type="button">seedance 2.0</button><button class="pref-option" type="button">flux3</button><button class="pref-option" type="button">kling V3</button><button class="pref-option" type="button">veo 3.1</button><button class="pref-option" type="button">minimax h3</button>
+            </div></div>
+            <div class="pref-row"><span class="pref-label">Generation Mode</span><div class="pref-options">
+              <button class="pref-option active" type="button">Text to Video</button><button class="pref-option" type="button">Image to Video: First Frame</button><button class="pref-option" type="button">Image to Video: First/Last Frame</button><button class="pref-option" type="button">Image to Video: Multi Frame</button><button class="pref-option" type="button">Video to Video</button><button class="pref-option" type="button">Video Reference</button>
+            </div></div>
+            <div class="pref-row"><span class="pref-label">Duration</span><div class="pref-options">
+              <button class="pref-option" type="button">5s</button><button class="pref-option active" type="button">6s</button><button class="pref-option" type="button">7s</button><button class="pref-option" type="button">8s</button><button class="pref-option" type="button">9s</button><button class="pref-option" type="button">10s</button><button class="pref-option" type="button">11s</button><button class="pref-option" type="button">12s</button><button class="pref-option" type="button">13s</button><button class="pref-option" type="button">14s</button><button class="pref-option" type="button">15s</button>
+            </div></div>
+            <div class="pref-row"><span class="pref-label">Ratio</span><div class="pref-options">
+              <button class="pref-option active" type="button">9:16</button><button class="pref-option" type="button">16:9</button><button class="pref-option" type="button">1:1</button>
+            </div></div>
+            <div class="pref-row"><span class="pref-label">Enable Sound</span><div class="pref-options">
+              <button class="pref-option" type="button">Off</button><button class="pref-option active" type="button">On</button>
+            </div></div>
+            <div class="pref-row"><span class="pref-label">Resolution</span><div class="pref-options">
+              <button class="pref-option active" type="button">480p</button><button class="pref-option" type="button">720p</button><button class="pref-option" type="button">1k</button><button class="pref-option" type="button">2k</button><button class="pref-option" type="button">4k</button>
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <div id="pref-shortcuts" hidden>
+        <div class="set-card">
+          <div class="row-head"><h3>Canvas shortcuts</h3><button class="btn-secondary" type="button">Reset shortcuts</button></div>
+          <div class="shortcut-row"><span>Select tool</span><span><kbd>V</kbd> <button class="btn-text" type="button" onclick="openSetMask('shortcut-mask')">Edit shortcuts</button></span></div>
+          <div class="shortcut-row"><span>Hand tool</span><span><kbd>Space</kbd> <button class="btn-text" type="button" onclick="openSetMask('shortcut-mask')">Edit shortcuts</button></span></div>
+          <div class="shortcut-row"><span>Fit canvas</span><span><kbd>⇧ 1</kbd> <button class="btn-text" type="button" onclick="openSetMask('shortcut-mask')">Edit shortcuts</button></span></div>
+          <div class="shortcut-row"><span>Undo</span><span><kbd>⌘ Z</kbd> <button class="btn-text" type="button" onclick="openSetMask('shortcut-mask')">Edit shortcuts</button></span></div>
+          <div class="shortcut-row"><span>Redo</span><span><kbd>⌘ ⇧ Z</kbd> <button class="btn-text" type="button" onclick="openSetMask('shortcut-mask')">Edit shortcuts</button></span></div>
+          <div class="shortcut-row"><span>Delete node</span><span><kbd>Delete</kbd> <button class="btn-text" type="button" onclick="openSetMask('shortcut-mask')">Edit shortcuts</button></span></div>
+          <div class="shortcut-row"><span>Copy node</span><span><kbd>⌘ C</kbd> <button class="btn-text" type="button" onclick="openSetMask('shortcut-mask')">Edit shortcuts</button></span></div>
+          <div class="shortcut-row"><span>Paste node here</span><span><kbd>⌘ V</kbd> <button class="btn-text" type="button" onclick="openSetMask('shortcut-mask')">Edit shortcuts</button></span></div>
+        </div>
+      </div>
     </div>
   </section>
+
+  <div class="set-mask" id="reset-mask">
+    <div class="set-modal">
+      <h2>Reset Password</h2>
+      <div class="field"><label>Old Password</label><input type="password" placeholder="Please enter Old password" /></div>
+      <div class="field"><label>New Password</label><input type="password" placeholder="Please enter new password" /></div>
+      <div class="field"><label>Confirm New Password</label><input type="password" placeholder="Please enter new password again" /></div>
+      <div class="foot"><button class="btn-secondary" type="button" onclick="closeSetMask('reset-mask')">Close</button><button class="btn-primary" type="button" onclick="closeSetMask('reset-mask')">Submit</button></div>
+    </div>
+  </div>
+  <div class="set-mask" id="buy-mask">
+    <div class="set-modal">
+      <h2>Buy credits</h2>
+      <p class="set-note">Quick select</p>
+      <div class="pack">
+        <button class="view active" type="button">500 · $9</button>
+        <button class="view" type="button">1,000 · $19</button>
+        <button class="view" type="button">2,500 · $39</button>
+      </div>
+      <div class="field"><label>Custom amount</label><input placeholder="Enter credits" /></div>
+      <div class="foot"><button class="btn-secondary" type="button" onclick="closeSetMask('buy-mask')">Close</button><button class="btn-primary" type="button" onclick="closeSetMask('buy-mask')">Pay</button></div>
+    </div>
+  </div>
+  <div class="set-mask" id="shopify-mask">
+    <div class="set-modal">
+      <h2>Let’s connect your Shopify store to BestCreative</h2>
+      <div class="field"><label>Store URL</label><input placeholder="your-store.myshopify.com" /></div>
+      <p class="set-note"><label><input type="checkbox" /> I agree to the Store Authorization Agreement</label></p>
+      <div class="foot"><button class="btn-text" type="button" onclick="closeSetMask('shopify-mask')">Connect Later</button><button class="btn-primary" type="button" onclick="closeSetMask('shopify-mask')">Start to link</button></div>
+    </div>
+  </div>
+  <div class="set-mask" id="shortcut-mask">
+    <div class="set-modal">
+      <h2>Edit shortcuts</h2>
+      <p class="set-note">Current shortcut: V</p>
+      <p class="set-note">Press a key or a combination, e.g. Meta + K.</p>
+      <div class="foot"><button class="btn-secondary" type="button" onclick="closeSetMask('shortcut-mask')">Cancel</button><button class="btn-primary" type="button" onclick="closeSetMask('shortcut-mask')">Confirm</button></div>
+    </div>
+  </div>
 </main>
 
 
@@ -725,17 +1019,79 @@
       grid.appendChild(card);
     });
   }
+  function showSettingsTab(tab) {
+    const next = ['profile', 'credit', 'integration', 'preference'].includes(tab) ? tab : 'profile';
+    document.querySelectorAll('.set-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === next));
+    document.querySelectorAll('.set-panel').forEach(panel => panel.classList.toggle('active', panel.id === 'set-' + next));
+    if (next !== 'credit') hidePlans();
+    if (next !== 'integration') hideAccountManage();
+  }
+  function showHistory(kind) {
+    document.querySelectorAll('[data-history]').forEach(btn => btn.classList.toggle('active', btn.dataset.history === kind));
+    document.getElementById('usage-table').hidden = kind !== 'usage';
+    document.getElementById('billing-table').hidden = kind !== 'billing';
+  }
+  function showPref(kind) {
+    document.querySelectorAll('[data-pref]').forEach(btn => btn.classList.toggle('active', btn.dataset.pref === kind));
+    document.getElementById('pref-generation').hidden = kind !== 'generation';
+    document.getElementById('pref-shortcuts').hidden = kind !== 'shortcuts';
+  }
+  function showPlans() {
+    document.getElementById('credit-overview').hidden = true;
+    document.getElementById('plans-view').hidden = false;
+  }
+  function hidePlans() {
+    const overview = document.getElementById('credit-overview');
+    const plans = document.getElementById('plans-view');
+    if (overview) overview.hidden = false;
+    if (plans) plans.hidden = true;
+  }
+  function showAccountManage() {
+    document.getElementById('integration-overview').hidden = true;
+    document.getElementById('account-view').hidden = false;
+  }
+  function hideAccountManage() {
+    const overview = document.getElementById('integration-overview');
+    const account = document.getElementById('account-view');
+    if (overview) overview.hidden = false;
+    if (account) account.hidden = true;
+  }
+  function openSetMask(id) { document.getElementById(id)?.classList.add('open'); }
+  function closeSetMask(id) { document.getElementById(id)?.classList.remove('open'); }
   function show(hash) {
     const [page, tab] = hash.split('/');
-    if (tab) document.querySelector(`.tab[data-tab="${tab}"]`)?.click();
+    if (tab && page !== 'profile' && page !== 'settings') document.querySelector(`.tab[data-tab="${tab}"]`)?.click();
     if (page === 'board') setCanvasCrumb();
-    const navPage = { board: 'canvas', home: 'agent-page' }[page] || page;
+    const navPage = { board: 'canvas', home: 'agent-page', settings: 'profile' }[page] || page;
+    if (page === 'profile' || page === 'settings') {
+      document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'profile'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === 'profile'));
+      showSettingsTab(tab || 'profile');
+      return;
+    }
     document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === navPage));
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === page));
   }
   document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => {
     location.hash = btn.dataset.page;
   }));
+  document.querySelectorAll('.set-tab').forEach(btn => btn.addEventListener('click', () => {
+    location.hash = btn.dataset.tab === 'profile' ? 'profile' : 'profile/' + btn.dataset.tab;
+  }));
+  document.querySelectorAll('.pref-option').forEach(btn => btn.addEventListener('click', () => {
+    btn.parentElement.querySelectorAll('.pref-option').forEach(x => x.classList.toggle('active', x === btn));
+  }));
+  document.getElementById('profile-name')?.addEventListener('input', (e) => {
+    const name = e.target.value.trim() || 'Hebiwei';
+    const hero = document.querySelector('.profile-hero b');
+    if (hero) hero.textContent = name;
+    const nav = document.querySelector('.nav-item.user .label');
+    if (nav) nav.textContent = name;
+    const initial = document.querySelector('.profile-hero .avatar');
+    if (initial) initial.textContent = name.slice(0, 1).toUpperCase();
+    const navAvatar = document.querySelector('.nav-item.user .avatar');
+    if (navAvatar) navAvatar.textContent = name.slice(0, 1).toUpperCase();
+  });
   window.addEventListener('hashchange', () => show(location.hash.slice(1) || 'home'));
   show(location.hash.slice(1) || 'home');
   filterCanvases();
