@@ -164,18 +164,18 @@
   .storage { flex: 1; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--mute); }
   .storage .bar { flex: 1; max-width: 220px; height: 4px; background: var(--line); border-radius: 99px; overflow: hidden; }
   .storage .bar i { display: block; height: 100%; background: var(--sub); }
-  .collections.c6 { grid-template-columns: repeat(6, 1fr); }
+  .collections.c6 { grid-template-columns: repeat(4, 1fr); }
   .coll .sys { font-style: normal; font-size: 10px; color: var(--mute); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-left: 4px; font-weight: 400; }
-  .coll .stack.audio .img { background: var(--raised); }
-  .coll.new { display: flex; flex-direction: column; justify-content: center; align-items: center; border-style: dashed; background: transparent; color: var(--sub); }
+  .coll.new { justify-content: center; border-style: dashed; background: transparent; color: var(--sub); }
   h2 .note { font-size: 12px; font-weight: 400; margin-left: 8px; }
   .mat .body span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-  .collections { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
-  .coll { border: 1px solid var(--line); border-radius: var(--r); padding: 10px; background: var(--panel); cursor: pointer; }
-  .coll .stack { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; height: 90px; border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
-  .coll .stack .img:first-child { grid-row: span 2; }
-  .coll b { display: block; font-size: 13px; font-weight: 500; }
-  .coll span { font-size: 11px; color: var(--mute); }
+  .collections { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .coll { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--panel); cursor: pointer; min-height: 52px; }
+  .coll .folder { width: 28px; height: 22px; flex: none; border-radius: 3px; background: #3d3e44; position: relative; }
+  .coll .folder::before { content: ""; position: absolute; left: 0; top: -4px; width: 12px; height: 6px; border-radius: 2px 2px 0 0; background: #3d3e44; }
+  .coll .meta { min-width: 0; }
+  .coll b { display: flex; align-items: center; font-size: 13px; font-weight: 500; }
+  .coll span { display: block; font-size: 11px; color: var(--mute); }
   .views .grow { flex: 1; }
   .bulkbar { position: sticky; bottom: 16px; margin: 16px auto 0; width: fit-content; display: flex; gap: 6px; align-items: center; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px 6px 14px; font-size: 13px; }
   .mat .img { position: relative; }
@@ -512,9 +512,6 @@
       <button class="tab active" data-tab="media">Media <em>48</em></button>
       <button class="tab" data-tab="scripts">Scripts <em>12</em></button>
       <button class="tab" data-tab="copy">Copy <em>36</em></button>
-      <span class="grow"></span>
-      <button class="view">Product: All</button>
-      <button class="view">Channel: All</button>
     </div>
 
     <div class="tab-panel active" id="tab-media">
@@ -523,25 +520,24 @@
           <button class="view active">All</button><button class="view">Generated</button><button class="view">Collected</button>
         </div>
         <div class="storage"><span>Storage</span><div class="bar"><i style="width:38%"></i></div><span>380 GB of 1 TB</span></div>
-        <button class="btn-secondary">+ New folder</button>
       </div>
 
-      <div class="row-head" style="margin-top:20px"><h2 style="font-size:14px">Generated <span class="note">Saved from canvas · auto-organized by type</span></h2></div>
+      <div class="row-head" style="margin-top:20px"><h2 style="font-size:14px">Generated</h2></div>
       <div class="collections c6">
-        <div class="coll"><div class="stack"><div class="img p1"></div><div class="img p2"></div><div class="img p4"></div></div><b>Videos <em class="sys">System</em></b><span>429 items · 2.4 GB</span></div>
-        <div class="coll"><div class="stack"><div class="img p3"></div><div class="img p5"></div><div class="img p6"></div></div><b>Images <em class="sys">System</em></b><span>481 items · 2.5 GB</span></div>
-        <div class="coll"><div class="stack"><div class="img p5"></div><div class="img p1"></div><div class="img p2"></div></div><b>Avatars <em class="sys">System</em></b><span>7 items · 5 MB</span></div>
-        <div class="coll"><div class="stack audio"><div class="img"></div><div class="img"></div><div class="img"></div></div><b>Voice <em class="sys">System</em></b><span>61 items · 11 MB</span></div>
-        <div class="coll"><div class="stack"><div class="img p6"></div><div class="img p3"></div><div class="img p4"></div></div><b>Linen Shirt · Summer</b><span>My folder · 14 items</span></div>
-        <div class="coll new"><b>+ New folder</b><span>Organize generated media</span></div>
+        <div class="coll"><i class="folder" aria-hidden="true"></i><div class="meta"><b>Videos <em class="sys">System</em></b><span>429 items · 2.4 GB</span></div></div>
+        <div class="coll"><i class="folder" aria-hidden="true"></i><div class="meta"><b>Images <em class="sys">System</em></b><span>481 items · 2.5 GB</span></div></div>
+        <div class="coll"><i class="folder" aria-hidden="true"></i><div class="meta"><b>Avatars <em class="sys">System</em></b><span>7 items · 5 MB</span></div></div>
+        <div class="coll"><i class="folder" aria-hidden="true"></i><div class="meta"><b>Voice <em class="sys">System</em></b><span>61 items · 11 MB</span></div></div>
+        <div class="coll"><i class="folder" aria-hidden="true"></i><div class="meta"><b>Linen Shirt · Summer</b><span>My folder · 14 items</span></div></div>
+        <div class="coll new"><div class="meta"><b>+ New folder</b><span>Organize generated media</span></div></div>
       </div>
 
-      <div class="row-head" style="margin-top:22px"><h2 style="font-size:14px">Collected <span class="note">Saved from Ad Library and the browser extension</span></h2><a class="link">Install extension</a></div>
+      <div class="row-head" style="margin-top:22px"><h2 style="font-size:14px">Collected</h2><a class="link">Install extension</a></div>
       <div class="collections c6">
-        <div class="coll"><div class="stack"><div class="img p4"></div><div class="img p6"></div><div class="img p2"></div></div><b>Ad Library</b><span>18 items</span></div>
-        <div class="coll"><div class="stack"><div class="img p2"></div><div class="img p3"></div><div class="img p1"></div></div><b>TikTok</b><span>12 items</span></div>
-        <div class="coll"><div class="stack"><div class="img p5"></div><div class="img p4"></div><div class="img p6"></div></div><b>Facebook</b><span>9 items</span></div>
-        <div class="coll"><div class="stack"><div class="img p6"></div><div class="img p1"></div><div class="img p3"></div></div><b>Shopify</b><span>8 items</span></div>
+        <div class="coll"><i class="folder" aria-hidden="true"></i><div class="meta"><b>Ad Library</b><span>18 items · 92 MB</span></div></div>
+        <div class="coll"><i class="folder" aria-hidden="true"></i><div class="meta"><b>TikTok</b><span>12 items · 71 MB</span></div></div>
+        <div class="coll"><i class="folder" aria-hidden="true"></i><div class="meta"><b>Facebook</b><span>9 items · 38 MB</span></div></div>
+        <div class="coll"><i class="folder" aria-hidden="true"></i><div class="meta"><b>Shopify</b><span>8 items · 16 MB</span></div></div>
       </div>
 
       <div class="row-head" style="margin-top:22px"><h2 style="font-size:14px">Recent</h2>
